@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Boat Dock Catalogue</title>
+</head>
+<body>
+    <div id="app" class="hidden">
+        <div class="panel">
+            <div class="panel-header">
+                <div class="catalog-brand">The Boatman's Illustrated Catalogue</div>
+                <h1 id="loc-name"></h1>
+                <div id="loc-type" class="subtitle"></div>
+                <div class="masthead-divider"></div>
+                <button id="close-btn" class="close-btn" title="Close">&times;</button>
+            </div>
+            <div id="tabs" class="tabs">
+                <button class="tab active" data-tab="buy">The Catalogue</button>
+                <button class="tab" data-tab="my">My Vessels <span id="boat-count"></span></button>
+            </div>
+            <div id="content" class="content"></div>
+            <div class="panel-footer">
+                <div class="footer-terms">Terms strictly Cash or Gold &middot; No Credit Given</div>
+            </div>
+        </div>
+        <div id="rotate-controls" class="rotate-controls">
+            <div class="rotate-caption">Fig. 1 &mdash; Illustration of Model</div>
+            <div class="rotate-buttons">
+                <button id="rotate-left" class="rotate-btn" title="Rotate left">&#8249;</button>
+                <button id="rotate-right" class="rotate-btn" title="Rotate right">&#8250;</button>
+            </div>
+        </div>
+        <div id="modal" class="modal hidden"></div>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,587 @@
+/* DB-Boats — 1880s catalogue, soft & warm edition */
+
+@font-face {
+    font-family: 'Rye';
+    src: url('../fonts/Rye-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('../fonts/PlayfairDisplay.ttf') format('truetype');
+    font-weight: 400 900;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('../fonts/PlayfairDisplay-Italic.ttf') format('truetype');
+    font-weight: 400 900;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'IM Fell English';
+    src: url('../fonts/IMFellEnglish-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'IM Fell English';
+    src: url('../fonts/IMFellEnglish-Italic.ttf') format('truetype');
+    font-weight: normal;
+    font-style: italic;
+}
+
+:root {
+    --paper: #f6eeda;
+    --paper-light: #fbf5e8;
+    --paper-dark: #efe2c8;
+    --ink: #4a3a28;
+    --ink-soft: #7a6650;
+    --ink-faint: #a08c72;
+    --rule: #ddcbab;
+    --rule-strong: #c4ab84;
+    --accent: #a65d3f;
+    --accent-deep: #944e33;
+    --moss: #7d8f6a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: 'IM Fell English', Georgia, 'Times New Roman', serif;
+    color: var(--ink);
+}
+
+.hidden {
+    display: none !important;
+}
+
+#app {
+    width: 100%;
+    height: 100%;
+}
+
+/* ------------------------------------------------
+   The catalogue page
+------------------------------------------------ */
+.panel {
+    position: absolute;
+    top: 50%;
+    right: 40px;
+    transform: translateY(-50%);
+    width: 470px;
+    max-height: 86vh;
+    display: flex;
+    flex-direction: column;
+    background:
+        radial-gradient(ellipse at 25% 12%, rgba(255, 252, 242, 0.55), transparent 55%),
+        radial-gradient(ellipse at 90% 95%, rgba(190, 150, 95, 0.10), transparent 50%),
+        linear-gradient(165deg, var(--paper-light), var(--paper) 55%, var(--paper-dark));
+    border: 1px solid var(--rule-strong);
+    border-radius: 10px;
+    box-shadow:
+        inset 0 0 46px rgba(185, 145, 85, 0.12),
+        0 22px 60px rgba(40, 26, 12, 0.45);
+}
+
+/* faint inner hairline, a nod to the old double-rule frames */
+.panel::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(196, 171, 132, 0.35);
+    border-radius: 6px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ------------------------------------------------
+   Masthead
+------------------------------------------------ */
+.panel-header {
+    position: relative;
+    padding: 26px 30px 18px;
+    text-align: center;
+    border-bottom: 1px solid var(--rule);
+}
+
+.catalog-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 18px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    white-space: nowrap;
+}
+
+.catalog-brand::before,
+.catalog-brand::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+}
+
+.panel-header h1 {
+    margin-top: 10px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--ink);
+}
+
+.subtitle {
+    margin-top: 6px;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--ink-soft);
+}
+
+.masthead-divider {
+    width: 48px;
+    height: 1px;
+    margin: 14px auto 0;
+    background: var(--rule-strong);
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 28px;
+    height: 28px;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    color: var(--ink-faint);
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+    background: rgba(166, 93, 63, 0.08);
+    border-color: var(--rule);
+    color: var(--accent);
+}
+
+/* ------------------------------------------------
+   Section tabs
+------------------------------------------------ */
+.tabs {
+    display: flex;
+    border-bottom: 1px solid var(--rule);
+}
+
+.tab {
+    flex: 1;
+    padding: 13px 8px 11px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--ink-faint);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tab:hover {
+    color: var(--ink-soft);
+}
+
+.tab.active {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+}
+
+#boat-count {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--ink-faint);
+}
+
+/* ------------------------------------------------
+   Catalogue entries
+------------------------------------------------ */
+.content {
+    flex: 1;
+    overflow-y: auto;
+    margin: 0 8px;
+    padding: 12px 22px 20px;
+    min-height: 120px;
+}
+
+.content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.content::-webkit-scrollbar-thumb {
+    background: rgba(196, 171, 132, 0.6);
+    border-radius: 3px;
+}
+
+.category {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 20px 0 6px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    white-space: nowrap;
+}
+
+.category::before,
+.category::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+}
+
+.category:first-child {
+    margin-top: 10px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 8px;
+    border-bottom: 1px solid rgba(221, 203, 171, 0.55);
+    border-radius: 6px;
+    transition: background 0.2s ease;
+}
+
+.row:hover {
+    background: rgba(166, 93, 63, 0.05);
+}
+
+.row-no {
+    flex-shrink: 0;
+    width: 42px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-faint);
+    letter-spacing: 0.5px;
+}
+
+.row-info {
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.row-title {
+    font-size: 18px;
+    line-height: 1.3;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.2s ease;
+}
+
+.row-info:hover .row-title {
+    color: var(--accent);
+}
+
+.row-sub {
+    margin-top: 2px;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--ink-soft);
+}
+
+.price-line {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: normal;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--accent);
+}
+
+.row-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+/* ------------------------------------------------
+   Buttons — soft letterpress
+------------------------------------------------ */
+.btn {
+    padding: 7px 16px;
+    background: linear-gradient(180deg, var(--paper-light), #f1e4cb);
+    border: 1px solid var(--rule-strong);
+    border-radius: 6px;
+    color: var(--ink-soft);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: linear-gradient(180deg, #fbf3e4, #f3e6cf);
+}
+
+.btn-gold {
+    border-color: rgba(166, 93, 63, 0.55);
+    color: var(--accent);
+}
+
+.btn-gold:hover {
+    background: rgba(166, 93, 63, 0.1);
+    border-color: var(--accent);
+    color: var(--accent-deep);
+}
+
+.btn-danger {
+    border-color: rgba(148, 78, 51, 0.5);
+    color: var(--accent-deep);
+}
+
+.btn-danger:hover {
+    background: rgba(148, 78, 51, 0.1);
+    border-color: var(--accent-deep);
+    color: var(--accent-deep);
+}
+
+.status-stored {
+    color: var(--moss);
+}
+
+.status-out {
+    color: var(--accent);
+}
+
+.empty {
+    padding: 42px 10px;
+    text-align: center;
+    color: var(--ink-soft);
+    font-style: italic;
+    font-size: 15px;
+}
+
+/* ------------------------------------------------
+   Footer
+------------------------------------------------ */
+.panel-footer {
+    padding: 12px 14px 14px;
+    text-align: center;
+    border-top: 1px solid var(--rule);
+}
+
+.footer-terms {
+    font-size: 12px;
+    font-style: italic;
+    color: var(--ink-soft);
+}
+
+/* ------------------------------------------------
+   Model plate (rotate controls)
+------------------------------------------------ */
+.rotate-controls {
+    position: absolute;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.rotate-caption {
+    padding: 5px 18px;
+    background: rgba(246, 238, 218, 0.92);
+    border: 1px solid var(--rule-strong);
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(40, 26, 12, 0.35);
+    font-size: 13px;
+    font-style: italic;
+    color: var(--ink-soft);
+    white-space: nowrap;
+}
+
+.rotate-buttons {
+    display: flex;
+    gap: 14px;
+}
+
+.rotate-btn {
+    width: 44px;
+    height: 44px;
+    background: radial-gradient(circle at 35% 30%, var(--paper-light), var(--paper-dark));
+    border: 1px solid var(--rule-strong);
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 3px rgba(251, 245, 232, 0.8), 0 8px 24px rgba(40, 26, 12, 0.35);
+    color: var(--ink-soft);
+    font-family: Georgia, serif;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.rotate-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: inset 0 0 0 3px rgba(251, 245, 232, 0.8), 0 8px 24px rgba(40, 26, 12, 0.4);
+}
+
+/* ------------------------------------------------
+   Order forms (modals)
+------------------------------------------------ */
+.modal {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(35, 24, 12, 0.45);
+}
+
+.modal-box {
+    position: relative;
+    width: 380px;
+    padding: 26px 28px;
+    background:
+        radial-gradient(ellipse at 85% 90%, rgba(190, 150, 95, 0.10), transparent 50%),
+        linear-gradient(165deg, var(--paper-light), var(--paper) 60%, var(--paper-dark));
+    border: 1px solid var(--rule-strong);
+    border-radius: 10px;
+    box-shadow:
+        inset 0 0 40px rgba(185, 145, 85, 0.12),
+        0 22px 60px rgba(30, 20, 8, 0.55);
+}
+
+.modal-box::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(196, 171, 132, 0.35);
+    border-radius: 6px;
+    pointer-events: none;
+}
+
+.modal-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--ink);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+}
+
+.modal-item {
+    text-align: center;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--accent);
+    margin-bottom: 16px;
+}
+
+.modal-label {
+    display: block;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 5px;
+}
+
+.modal-box input[type="text"] {
+    width: 100%;
+    padding: 6px 2px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--rule-strong);
+    color: var(--ink);
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 17px;
+    font-style: italic;
+    outline: none;
+    user-select: text;
+    transition: border-color 0.2s ease;
+}
+
+.modal-box input[type="text"]:focus {
+    border-bottom-color: var(--accent);
+}
+
+.currency-choice {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.currency-btn {
+    flex: 1;
+}
+
+.currency-btn.active {
+    background: rgba(166, 93, 63, 0.1);
+    border-color: var(--accent);
+    color: var(--accent-deep);
+}
+
+.modal-price {
+    margin-top: 14px;
+    font-size: 15px;
+    color: var(--ink);
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 20px;
+}
